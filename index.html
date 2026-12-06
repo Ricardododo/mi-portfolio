@@ -213,9 +213,9 @@
   .id-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
   .id-row .status { margin-bottom: 0; }
   .photo {
-    width: 84px;
-    height: 84px;
-    border-radius: 18px;
+    width: 128px;
+    height: 128px;
+    border-radius: 24px;
     border: 1px solid var(--line);
     background: var(--accent-soft);
     color: var(--accent);
@@ -223,7 +223,7 @@
     place-items: center;
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 1.6rem;
+    font-size: 2.4rem;
     overflow: hidden;
     flex: none;
     position: relative;
@@ -532,12 +532,12 @@
           <!-- FOTO: usa la de tu perfil de GitHub. Para usar otra, copia tu imagen como foto.jpg junto a index.html y cambia el src por "foto.jpg". -->
           <div class="photo" aria-hidden="false">
             <span aria-hidden="true">RH</span>
-            <img src="https://avatars.githubusercontent.com/u/102042879?s=240&v=4" alt="Foto de Ricardo Hernández" width="84" height="84" onerror="this.remove()">
+            <img src="https://avatars.githubusercontent.com/u/102042879?s=240&v=4" alt="Foto de Ricardo Hernández" width="128" height="128" onerror="this.remove()">
           </div>
           <p class="status"><i></i>Disponible para nuevas oportunidades</p>
         </div>
         <h1>Ricardo Hernández,<br>desarrollador <em>backend Java</em></h1>
-        <p class="lead">Junior con prácticas en una consultora tecnológica multinacional, en un proyecto del sector Retail. Construyo APIs REST con Java 21 y 25, Spring Boot y PostgreSQL, con tests y una arquitectura que se pueda mantener.</p>
+        <p class="lead">Junior con prácticas en una consultora tecnológica multinacional, en un proyecto del sector Retail. Construyo APIs REST con Java 21, Spring Boot y PostgreSQL, con tests y una arquitectura que se pueda mantener.</p>
         <div class="cta-row">
           <a class="btn primary" href="#contacto">Hablemos</a>
           <a class="btn" href="https://github.com/Ricardododo" target="_blank" rel="noopener">GitHub</a>
@@ -551,8 +551,8 @@
 <pre><span class="d">{</span>
   <span class="k">"rol"</span>: <span class="s">"Backend Developer Java"</span>,
   <span class="k">"nivel"</span>: <span class="s">"junior"</span>,
-  <span class="k">"stack"</span>: <span class="d">[</span><span class="s">"Java 21"</span>, <span class="s">"Java 25"</span>,
-            <span class="s">"Spring Boot"</span>, <span class="s">"PostgreSQL"</span><span class="d">]</span>,
+  <span class="k">"stack"</span>: <span class="d">[</span><span class="s">"Java 21"</span>, <span class="s">"Spring Boot"</span>,
+            <span class="s">"PostgreSQL"</span><span class="d">]</span>,
   <span class="k">"arquitectura"</span>: <span class="s">"hexagonal"</span>,
   <span class="k">"tests"</span>: <span class="d">[</span><span class="s">"JUnit 5"</span>, <span class="s">"Mockito"</span><span class="d">]</span>,
   <span class="k">"sector"</span>: <span class="s">"Retail"</span>,
@@ -642,6 +642,8 @@
           <li>Desarrollo backend con Java y Spring Boot dentro de un equipo en un proyecto de Retail.</li>
           <li>Trabajo con control de versiones en Git y GitLab y con IntelliJ IDEA como entorno de desarrollo.</li>
           <li>Consumo y pruebo APIs REST con Postman y las documento con OpenAPI.</li>
+          <li>Aplico arquitectura hexagonal para separar el dominio de la infraestructura y facilitar las pruebas.</li>
+          <li>Uso Docker para ejecutar y empaquetar los servicios en entornos reproducibles.</li>
           <li>Escribo tests unitarios con JUnit 5 y Mockito.</li>
         </ul>
       </article>
@@ -683,7 +685,7 @@
             </div>
             <div>
               <p class="sub">Tecnologías</p>
-              <div class="chips"><span class="chip core">Java 21</span><span class="chip core">Java 25</span><span class="chip core">Spring Boot</span><span class="chip">PostgreSQL</span><span class="chip">Arquitectura hexagonal</span><span class="chip">JUnit 5</span><span class="chip">Mockito</span><span class="chip">OpenAPI</span><span class="chip">Maven</span></div>
+              <div class="chips"><span class="chip core">Java 21</span><span class="chip core">Spring Boot</span><span class="chip">PostgreSQL</span><span class="chip">Arquitectura hexagonal</span><span class="chip">JUnit 5</span><span class="chip">Mockito</span><span class="chip">OpenAPI</span><span class="chip">Maven</span></div>
             </div>
           </div>
           <a class="more" href="https://github.com/Ricardododo/retailflow-api" target="_blank" rel="noopener">Ver repositorio →</a>
