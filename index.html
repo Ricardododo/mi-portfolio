@@ -1,250 +1,804 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio de Ricardo Hernández - Desarrollador de Aplicaciones Multiplataforma">
-    <title>Ricardo Hernández | Portfolio</title>
-    
-    <!-- Font Awesome para iconos -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Enlace a CSS -->
-    <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
-    <!-- Encabezado con navegación -->
-    <header class="header">
-        <nav class="nav">
-            <a href="#inicio" class="nav-logo">RH</a>
-            
-            <!-- Menú de navegación -->
-            <ul class="nav-menu">
-                <li><a href="#inicio" class="nav-link">Inicio</a></li>
-                <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
-                <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
-                <li><a href="#contacto" class="nav-link">Contacto</a></li>
-            </ul>
-            
-            <!-- Botón para modo oscuro -->
-            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar modo">
-                <i class="fas fa-moon"></i>
-            </button>
-        </nav>
-    </header>
+<title>Ricardo Hernández</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfolio de Ricardo Hernández, desarrollador backend Java junior: Java 21, Spring Boot y PostgreSQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: cabecera fija, hero con texto a la izquierda y una "respuesta HTTP" a la derecha,
+     luego secciones de lectura en una columna ancha: sobre mí, stack, experiencia, proyectos, contacto. */
+  :root {
+    --bg: #F5F6F8;
+    --surface: #FFFFFF;
+    --fg: #111827;
+    --muted: #566073;
+    --line: #DCE0E8;
+    --accent: #2457F5;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #E6ECFF;
+    --warn: #8A4B08;
+    --warn-soft: #FDEFD3;
+    --ok: #04694B;
+    --ok-soft: #D5F3E6;
+    --code-bg: #0F172A;
+    --code-fg: #DDE3EF;
+    --code-dim: #7C879D;
+    --syn-key: #8FB0FF;
+    --syn-str: #8EE0B8;
+    --syn-num: #F6C177;
 
-    <!-- Sección de Inicio (Hero) -->
-    <section id="inicio" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">Hola, soy Ricardo Hernández</h1>
-                <p class="hero-subtitle">Desarrollador de Aplicaciones Multiplataforma (DAM)</p>
-                <p class="hero-description">
-                    Soy un desarrollador apasionado por crear soluciones innovadoras y experiencias 
-                    de usuario excepcionales. Especializado en desarrollo web, y aplicaciones móviles y de escritorio, 
-                    siempre busco aprender nuevas tecnologías y mejorar mis habilidades.
-                </p>
-                
-                <!-- Botones de redes sociales -->
-                <div class="social-links">
-                    <a href="https://github.com" target="_blank" class="social-btn" aria-label="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://linkedin.com" target="_blank" class="social-btn" aria-label="LinkedIn">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="https://twitter.com" target="_blank" class="social-btn" aria-label="Twitter">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                </div>
-            </div>
-            
-            <!-- Foto de perfil -->
-            <div class="hero-image">
-                <img src="images/perfil.jpg" alt="Foto de perfil de Ricardo Hernández" class="profile-photo" onerror="this.src='https://via.placeholder.com/300x300?text=Foto+de+Perfil'">
-            </div>
+    --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0D1017;
+      --surface: #151A23;
+      --fg: #E8ECF3;
+      --muted: #9AA4B6;
+      --line: #252C39;
+      --accent: #84A5FF;
+      --accent-ink: #0D1017;
+      --accent-soft: #1A2647;
+      --warn: #F4B955;
+      --warn-soft: #3A2A0B;
+      --ok: #4ADE9F;
+      --ok-soft: #0B2F23;
+      --code-bg: #090C12;
+      --code-fg: #D6DCE8;
+      --code-dim: #6B768B;
+      --syn-key: #84A5FF;
+      --syn-str: #7FD8AD;
+      --syn-num: #F2BE78;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0D1017;
+    --surface: #151A23;
+    --fg: #E8ECF3;
+    --muted: #9AA4B6;
+    --line: #252C39;
+    --accent: #84A5FF;
+    --accent-ink: #0D1017;
+    --accent-soft: #1A2647;
+    --warn: #F4B955;
+    --warn-soft: #3A2A0B;
+    --ok: #4ADE9F;
+    --ok-soft: #0B2F23;
+    --code-bg: #090C12;
+    --code-fg: #D6DCE8;
+    --code-dim: #6B768B;
+    --syn-key: #84A5FF;
+    --syn-str: #7FD8AD;
+    --syn-num: #F2BE78;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--bg);
+  }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.1; }
+  p { margin: 0; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Cabecera */
+  .site-header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.75rem;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  nav { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; justify-content: flex-end; }
+  nav a {
+    text-decoration: none;
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+  }
+  nav a:hover { color: var(--fg); background: var(--accent-soft); }
+  .theme-btn {
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--fg);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.3rem 0.65rem;
+    cursor: pointer;
+    margin-left: 0.25rem;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+  @media (max-width: 640px) {
+    nav a.hide-sm { display: none; }
+  }
+
+  /* Hero */
+  .hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2.5rem, 6vw, 4rem); }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+  @media (max-width: 880px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ok);
+    background: var(--ok-soft);
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+  }
+  .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: block; }
+  .hero h1 {
+    font-size: clamp(2.5rem, 7vw, 4.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lead {
+    margin-top: 1.25rem;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    color: var(--muted);
+    max-width: 52ch;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    padding: 0.7rem 1.1rem;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; pointer-events: none; }
+
+  /* Foto */
+  .id-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .id-row .status { margin-bottom: 0; }
+  .photo {
+    width: 84px;
+    height: 84px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.6rem;
+    overflow: hidden;
+    flex: none;
+    position: relative;
+  }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Formación y certificaciones */
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.1rem; }
+  .edu {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.2rem 1.3rem;
+    min-width: 0;
+  }
+  .edu h3 { font-size: 1.15rem; font-weight: 700; }
+  .edu p { color: var(--muted); font-size: 0.93rem; margin-top: 0.3rem; }
+  .sub-title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2.25rem;
+  }
+  .certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .cert-empty {
+    border: 1.5px dashed var(--line);
+    border-radius: 12px;
+    padding: 1.4rem 1.3rem;
+    color: var(--muted);
+    font-size: 0.93rem;
+    min-height: 110px;
+    display: flex;
+    align-items: center;
+  }
+  .cv-card {
+    margin-top: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.2rem 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .cv-card h3 { font-size: 1.1rem; font-weight: 700; }
+  .cv-card p { color: var(--muted); font-size: 0.9rem; margin-top: 0.2rem; }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.75rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .facts b { color: var(--fg); font-weight: 600; }
+
+  /* Tarjeta de respuesta HTTP */
+  .response {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    line-height: 1.7;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .response-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid rgba(128, 140, 165, 0.25);
+    color: var(--code-dim);
+    font-size: 0.8rem;
+  }
+  .response-bar .code { color: var(--syn-str); }
+  .response pre { margin: 0; padding: 1rem 1.1rem 1.2rem; overflow-x: auto; font: inherit; }
+  .k { color: var(--syn-key); }
+  .s { color: var(--syn-str); }
+  .n { color: var(--syn-num); }
+  .d { color: var(--code-dim); }
+
+  /* Secciones */
+  section.block { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+  .section-head { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2rem; max-width: 62ch; }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; }
+  .section-head p { color: var(--muted); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+  @media (max-width: 800px) { .about-grid { grid-template-columns: minmax(0, 1fr); } }
+  .about-grid p + p { margin-top: 1rem; }
+  .about-grid .text { max-width: 62ch; }
+  .values { display: grid; gap: 0.9rem; align-content: start; min-width: 0; }
+  .value {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+  }
+  .value h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .value p { font-size: 0.93rem; color: var(--muted); }
+
+  /* Stack */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .stack-group {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem 1.25rem;
+    min-width: 0;
+  }
+  .stack-group h3 {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip {
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .chip.core { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+  .learning {
+    margin-top: 1rem;
+    font-size: 0.93rem;
+    color: var(--muted);
+  }
+  .learning b { color: var(--fg); }
+
+  /* Experiencia */
+  .job {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: 1.5rem;
+  }
+  @media (max-width: 800px) { .job { grid-template-columns: minmax(0, 1fr); } }
+  .job h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
+  .job .where { color: var(--muted); margin-top: 0.35rem; font-size: 0.95rem; }
+  .pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    margin-top: 0.9rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .job ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.6rem; }
+  .job li::marker { color: var(--accent); }
+
+  /* Proyectos */
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.1rem; }
+  .project {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.35rem 1.4rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+  .project.feature { grid-column: 1 / -1; }
+  .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .project h3 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; }
+  .state {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .state.plan { background: var(--warn-soft); color: var(--warn); }
+  .state.done { background: var(--ok-soft); color: var(--ok); }
+  .project p { color: var(--muted); }
+  .project ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; font-size: 0.93rem; color: var(--muted); }
+  .project ul li::marker { color: var(--accent); }
+  .project .chips { margin-top: auto; }
+  .project .more {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--accent);
+    text-decoration: none;
+    width: fit-content;
+  }
+  .project .more:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 720px) {
+    .project.feature .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+  }
+  .project.feature .cols > * { min-width: 0; }
+  .project .sub {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  /* Contacto */
+  .contact {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (max-width: 800px) { .contact { grid-template-columns: minmax(0, 1fr); } }
+  .contact h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; }
+  .contact p { color: var(--muted); margin-top: 0.8rem; max-width: 46ch; }
+  .contact-list { display: grid; gap: 0.7rem; min-width: 0; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    min-width: 0;
+  }
+  .contact-item .label { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .contact-item .val { font-weight: 500; overflow-wrap: anywhere; }
+  .contact-item a.val { text-decoration: none; }
+  .contact-item a.val:hover { color: var(--accent); }
+  .mini {
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.25rem 0.6rem;
+    cursor: pointer;
+  }
+  .mini:hover { border-color: var(--accent); }
+
+  footer { border-top: 1px solid var(--line); padding-block: 1.75rem 2.5rem; color: var(--muted); font-size: 0.88rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#inicio">ricardo<span>.</span>dev</a>
+    <nav aria-label="Principal">
+      <a class="hide-sm" href="#sobre-mi">Sobre mí</a>
+      <a href="#stack">Stack</a>
+      <a class="hide-sm" href="#experiencia">Experiencia</a>
+      <a href="#proyectos">Proyectos</a>
+      <a class="hide-sm" href="#certificaciones">Certificaciones</a>
+      <a href="#contacto">Contacto</a>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="id-row">
+          <!-- FOTO: usa la de tu perfil de GitHub. Para usar otra, copia tu imagen como foto.jpg junto a index.html y cambia el src por "foto.jpg". -->
+          <div class="photo" aria-hidden="false">
+            <span aria-hidden="true">RH</span>
+            <img src="https://avatars.githubusercontent.com/u/102042879?s=240&v=4" alt="Foto de Ricardo Hernández" width="84" height="84" onerror="this.remove()">
+          </div>
+          <p class="status"><i></i>Disponible para nuevas oportunidades</p>
         </div>
-    </section>
+        <h1>Ricardo Hernández,<br>desarrollador <em>backend Java</em></h1>
+        <p class="lead">Junior con prácticas en una consultora tecnológica multinacional, en un proyecto del sector Retail. Construyo APIs REST con Java 21 y 25, Spring Boot y PostgreSQL, con tests y una arquitectura que se pueda mantener.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#contacto">Hablemos</a>
+          <a class="btn" href="https://github.com/Ricardododo" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/ricardo-hern%C3%A1ndez-fa/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p class="facts"><span><b>Ubicación</b> Torrevieja, Alicante</span><span><b>Prácticas</b> finalizando</span></p>
+      </div>
 
-    <!-- Sección de Proyectos -->
-    <section id="proyectos" class="projects">
-        <div class="container">
-            <h2 class="section-title">Mis Proyectos</h2>
-            
-            <div class="projects-grid">
-                <!-- Proyecto 1 -->
-                <article class="project-card">
-                    <img src="images/proyecto1.jpg" alt="Proyecto 1" class="project-image" onerror="this.src='https://via.placeholder.com/400x250?text=Proyecto+1'">
-                    <div class="project-content">
-                        <h3 class="project-title">E-Commerce App</h3>
-                        <p class="project-description">
-                            Aplicación de comercio electrónico completa con carrito de compras, 
-                            pasarela de pagos y panel de administración.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">React</span>
-                            <span class="tag">Node.js</span>
-                            <span class="tag">MongoDB</span>
-                        </div>
-                        <div class="project-buttons">
-                            <a href="#" class="btn btn-primary">Ver código</a>
-                            <a href="#" class="btn btn-secondary">Demo en vivo</a>
-                        </div>
-                    </div>
-                </article>
+      <div class="response" role="img" aria-label="Resumen del perfil en formato de respuesta JSON de una API">
+        <div class="response-bar"><span>GET /ricardo-hernandez</span><span class="code">200 OK</span></div>
+<pre><span class="d">{</span>
+  <span class="k">"rol"</span>: <span class="s">"Backend Developer Java"</span>,
+  <span class="k">"nivel"</span>: <span class="s">"junior"</span>,
+  <span class="k">"stack"</span>: <span class="d">[</span><span class="s">"Java 21"</span>, <span class="s">"Java 25"</span>,
+            <span class="s">"Spring Boot"</span>, <span class="s">"PostgreSQL"</span><span class="d">]</span>,
+  <span class="k">"arquitectura"</span>: <span class="s">"hexagonal"</span>,
+  <span class="k">"tests"</span>: <span class="d">[</span><span class="s">"JUnit 5"</span>, <span class="s">"Mockito"</span><span class="d">]</span>,
+  <span class="k">"sector"</span>: <span class="s">"Retail"</span>,
+  <span class="k">"ubicacion"</span>: <span class="s">"Torrevieja, Alicante"</span>,
+  <span class="k">"disponible"</span>: <span class="n">true</span>
+<span class="d">}</span></pre>
+      </div>
+    </div>
+  </section>
 
-                <!-- Proyecto 2 -->
-                <article class="project-card">
-                    <img src="images/proyecto2.jpg" alt="Proyecto 2" class="project-image" onerror="this.src='https://via.placeholder.com/400x250?text=Proyecto+2'">
-                    <div class="project-content">
-                        <h3 class="project-title">Task Manager</h3>
-                        <p class="project-description">
-                            Aplicación de gestión de tareas con autenticación de usuarios, 
-                            organización por proyectos y notificaciones en tiempo real.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Vue.js</span>
-                            <span class="tag">Firebase</span>
-                            <span class="tag">CSS3</span>
-                        </div>
-                        <div class="project-buttons">
-                            <a href="#" class="btn btn-primary">Ver código</a>
-                            <a href="#" class="btn btn-secondary">Demo en vivo</a>
-                        </div>
-                    </div>
-                </article>
+  <section class="block" id="sobre-mi">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Sobre mí</span>
+        <h2>Backend con ganas de hacerlo bien</h2>
+      </div>
+      <div class="about-grid">
+        <div class="text">
+          <p>Soy desarrollador backend junior. Ahora mismo termino mis prácticas en una consultora tecnológica multinacional, donde participo en un proyecto del sector Retail con Java y Spring Boot.</p>
+          <p>Vengo de la formación en desarrollo de aplicaciones multiplataforma (DAM) y me he especializado en backend: APIs REST, bases de datos relacionales y código que se pueda probar.</p>
+          <p>Busco mi primer puesto como desarrollador Java Backend, en un equipo donde pueda aplicar buenas prácticas, aprender de gente con más experiencia y seguir creciendo en diseño de software y arquitectura.</p>
+        </div>
+        <div class="values">
+          <div class="value">
+            <h3>Código mantenible</h3>
+            <p>Separo responsabilidades y aplico arquitectura hexagonal para que el dominio no dependa del framework.</p>
+          </div>
+          <div class="value">
+            <h3>Pruebas desde el principio</h3>
+            <p>Tests unitarios con JUnit 5 y Mockito, y pruebas de integración en los proyectos que construyo.</p>
+          </div>
+          <div class="value">
+            <h3>APIs documentadas</h3>
+            <p>Documento los endpoints con OpenAPI y Swagger y los pruebo con Postman.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-                <!-- Proyecto 3 -->
-                <article class="project-card">
-                    <img src="images/proyecto3.jpg" alt="Proyecto 3" class="project-image" onerror="this.src='https://via.placeholder.com/400x250?text=Proyecto+3'">
-                    <div class="project-content">
-                        <h3 class="project-title">Weather Dashboard</h3>
-                        <p class="project-description">
-                            Dashboard meteorológico con pronóstico de 7 días, 
-                            visualización de datos y ubicación geográfica automática.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">API</span>
-                            <span class="tag">HTML5</span>
-                        </div>
-                        <div class="project-buttons">
-                            <a href="#" class="btn btn-primary">Ver código</a>
-                            <a href="#" class="btn btn-secondary">Demo en vivo</a>
-                        </div>
-                    </div>
-                </article>
+  <section class="block" id="stack">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Stack</span>
+        <h2>Con qué trabajo</h2>
+        <p>Las tecnologías que uso a diario en las prácticas y en mis proyectos personales.</p>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-group">
+          <h3>Lenguaje y framework</h3>
+          <div class="chips"><span class="chip core">Java 21</span><span class="chip core">Java 25</span><span class="chip core">Spring Boot</span><span class="chip">APIs REST</span><span class="chip">Maven</span></div>
+        </div>
+        <div class="stack-group">
+          <h3>Bases de datos</h3>
+          <div class="chips"><span class="chip core">PostgreSQL</span><span class="chip">MySQL</span></div>
+        </div>
+        <div class="stack-group">
+          <h3>Calidad y pruebas</h3>
+          <div class="chips"><span class="chip">JUnit 5</span><span class="chip">Mockito</span></div>
+        </div>
+        <div class="stack-group">
+          <h3>Diseño y documentación</h3>
+          <div class="chips"><span class="chip">Arquitectura hexagonal</span><span class="chip">OpenAPI</span><span class="chip">Swagger</span></div>
+        </div>
+        <div class="stack-group">
+          <h3>Herramientas</h3>
+          <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span><span class="chip">IntelliJ IDEA</span><span class="chip">Postman</span></div>
+        </div>
+      </div>
+      <p class="learning"><b>Aprendiendo ahora:</b> arquitectura de software, inteligencia artificial y DevOps.</p>
+    </div>
+  </section>
+
+  <section class="block" id="experiencia">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Experiencia</span>
+        <h2>Prácticas en un proyecto real</h2>
+      </div>
+      <article class="job">
+        <div>
+          <h3>Desarrollador backend Java en prácticas</h3>
+          <p class="where">Consultora tecnológica multinacional<br>Proyecto del sector Retail</p>
+          <span class="pill">Prácticas · finalizando</span>
+        </div>
+        <ul>
+          <li>Desarrollo backend con Java y Spring Boot dentro de un equipo en un proyecto de Retail.</li>
+          <li>Trabajo con control de versiones en Git y GitLab y con IntelliJ IDEA como entorno de desarrollo.</li>
+          <li>Consumo y pruebo APIs REST con Postman y las documento con OpenAPI.</li>
+          <li>Escribo tests unitarios con JUnit 5 y Mockito.</li>
+        </ul>
+      </article>
+
+      <p class="sub-title">Formación</p>
+      <div class="edu-grid">
+        <article class="edu">
+          <h3>Desarrollo de Aplicaciones Multiplataforma (DAM)</h3>
+          <p>Ilerna · Formación Profesional</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="proyectos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Proyectos</span>
+        <h2>Lo que estoy construyendo</h2>
+        <p>Todo el código está en mi GitHub. Cada proyecto indica su estado real.</p>
+      </div>
+      <div class="projects">
+        <article class="project feature">
+          <div class="project-top">
+            <h3>RetailFlow API</h3>
+            <span class="state plan">En construcción</span>
+          </div>
+          <p>Proyecto personal en construcción: una API REST backend para gestionar productos, categorías, inventario, clientes y pedidos, pensada para entornos de retail y desarrollada con Java y Spring Boot.</p>
+          <div class="cols">
+            <div>
+              <p class="sub">Objetivos</p>
+              <ul>
+                <li>Diseñar una API REST con buenas prácticas de backend.</li>
+                <li>Aplicar arquitectura hexagonal y separación de responsabilidades.</li>
+                <li>Autenticación y autorización con API Key y JWT.</li>
+                <li>Pruebas unitarias y de integración.</li>
+                <li>Documentación de la API con OpenAPI.</li>
+              </ul>
             </div>
-        </div>
-    </section>
-
-    <!-- Sección de Habilidades -->
-    <section id="habilidades" class="skills">
-        <div class="container">
-            <h2 class="section-title">Habilidades Técnicas</h2>
-            
-            <div class="skills-grid">
-                <!-- Habilidad: Java -->
-                <div class="skill-card">
-                    <i class="fab fa-java skill-icon"></i>
-                    <span class="skill-name">Java</span>
-                </div>
-                
-                <!-- Habilidad: HTML -->
-                <div class="skill-card">
-                    <i class="fab fa-html5 skill-icon"></i>
-                    <span class="skill-name">HTML5</span>
-                </div>
-                
-                <!-- Habilidad: CSS -->
-                <div class="skill-card">
-                    <i class="fab fa-css3-alt skill-icon"></i>
-                    <span class="skill-name">CSS3</span>
-                </div>
-                
-                <!-- Habilidad: JavaScript -->
-                <div class="skill-card">
-                    <i class="fab fa-js skill-icon"></i>
-                    <span class="skill-name">JavaScript</span>
-                </div>
-                
-                <!-- Habilidad: React -->
-                <div class="skill-card">
-                    <i class="fab fa-react skill-icon"></i>
-                    <span class="skill-name">React</span>
-                </div>
-                
-                <!-- Habilidad: Node.js -->
-                <div class="skill-card">
-                    <i class="fab fa-node-js skill-icon"></i>
-                    <span class="skill-name">Node.js</span>
-                </div>
-                
-                <!-- Habilidad: Git -->
-                <div class="skill-card">
-                    <i class="fab fa-git-alt skill-icon"></i>
-                    <span class="skill-name">Git</span>
-                </div>
-                
-                <!-- Habilidad: Docker -->
-                <div class="skill-card">
-                    <i class="fab fa-docker skill-icon"></i>
-                    <span class="skill-name">Docker</span>
-                </div>
+            <div>
+              <p class="sub">Tecnologías</p>
+              <div class="chips"><span class="chip core">Java 21</span><span class="chip core">Java 25</span><span class="chip core">Spring Boot</span><span class="chip">PostgreSQL</span><span class="chip">Arquitectura hexagonal</span><span class="chip">JUnit 5</span><span class="chip">Mockito</span><span class="chip">OpenAPI</span><span class="chip">Maven</span></div>
             </div>
-        </div>
-    </section>
+          </div>
+          <a class="more" href="https://github.com/Ricardododo/retailflow-api" target="_blank" rel="noopener">Ver repositorio →</a>
+        </article>
 
-    <!-- Sección de Contacto -->
-    <section id="contacto" class="contact">
-        <div class="container">
-            <h2 class="section-title">Contacto</h2>
-            <p class="contact-info">¿Tienes alguna pregunta o quieres trabajar conmigo? ¡Escríbeme!</p>
-            <p class="contact-email">Email: <a href="mailto:wellune@hotmail.com">wellune@hotmail.com</a></p>
-            
-            <!-- Formulario de contacto -->
-            <form class="contact-form" id="contactForm">
-                <div class="form-group">
-                    <label for="name" class="form-label">Nombre</label>
-                    <input type="text" id="name" name="name" class="form-input" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="email" class="form-label">Email</label>
-                    <input type="email" id="email" name="email" class="form-input" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="message" class="form-label">Mensaje</label>
-                    <textarea id="message" name="message" class="form-textarea" rows="5" required></textarea>
-                </div>
-                
-                <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
-            </form>
-        </div>
-    </section>
+        <article class="project feature">
+          <div class="project-top">
+            <h3>PRIORIZA</h3>
+            <span class="state done">Proyecto de FP · DAM</span>
+          </div>
+          <p>Aplicación de escritorio: un gestor de tareas inteligente. Proyecto final del ciclo de Desarrollo de Aplicaciones Multiplataforma (DAM) en Ilerna.</p>
+          <div class="chips"><span class="chip core">Java</span><span class="chip">Aplicación de escritorio</span></div>
+          <a class="more" href="https://github.com/Ricardododo/PRIORIZA" target="_blank" rel="noopener">Ver repositorio →</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <!-- Pie de página -->
-    <footer class="footer">
-        <div class="container">
-            <p class="copyright">&copy; <span id="year"></span> Ricardo Hernández. Todos los derechos reservados.</p>
-            
-            <!-- Enlaces a redes sociales -->
-            <div class="footer-social">
-                <a href="https://github.com" target="_blank" class="social-btn" aria-label="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://linkedin.com" target="_blank" class="social-btn" aria-label="LinkedIn">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-                <a href="https://twitter.com" target="_blank" class="social-btn" aria-label="Twitter">
-                    <i class="fab fa-twitter"></i>
-                </a>
+  <section class="block" id="certificaciones">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Certificaciones</span>
+        <h2>Certificaciones y currículum</h2>
+      </div>
+      <!-- CERTIFICACIONES: cuando tengas una, copia un bloque <article class="edu"> (título + entidad y año) dentro de .certs y borra el bloque .cert-empty. -->
+      <div class="certs">
+        <div class="cert-empty">Próximamente: mis certificaciones aparecerán aquí.</div>
+      </div>
+      <!-- CV: cuando tengas el PDF, súbelo junto a index.html como cv.pdf, cambia el enlace por <a class="btn primary" href="cv.pdf" download>Descargar CV</a> y borra aria-disabled. -->
+      <div class="cv-card">
+        <div>
+          <h3>Currículum</h3>
+          <p>Disponible próximamente.</p>
+        </div>
+        <a class="btn" href="#certificaciones" aria-disabled="true" tabindex="-1">Descargar CV</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contacto">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>¿Buscas un backend junior?</h2>
+          <p>Estoy terminando las prácticas y busco mi primera posición como desarrollador Java Backend. Escríbeme y te respondo.</p>
+        </div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div>
+              <div class="label">Correo</div>
+              <div class="val" id="email-val">wellune@hotmail.com</div>
             </div>
+            <button class="mini" type="button" id="copy-email">Copiar</button>
+          </div>
+          <div class="contact-item">
+            <div>
+              <div class="label">LinkedIn</div>
+              <a class="val" href="https://www.linkedin.com/in/ricardo-hern%C3%A1ndez-fa/" target="_blank" rel="noopener">in/ricardo-hernández-fa</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div>
+              <div class="label">GitHub</div>
+              <a class="val" href="https://github.com/Ricardododo" target="_blank" rel="noopener">github.com/Ricardododo</a>
+            </div>
+          </div>
         </div>
-    </footer>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <!-- Enlace a JavaScript -->
-    <script src="js/script.js"></script>
-</body>
-</html>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ricardo Hernández</span>
+    <span>Torrevieja, Alicante · España</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var saved = localStorage.getItem("portfolio-theme");
+      if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+    } catch (e) {}
+
+    document.getElementById("theme-btn").addEventListener("click", function () {
+      var current = root.getAttribute("data-theme");
+      if (!current) {
+        current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      var next = current === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("portfolio-theme", next); } catch (e) {}
+    });
+
+    var copyBtn = document.getElementById("copy-email");
+    var emailEl = document.getElementById("email-val");
+    copyBtn.addEventListener("click", function () {
+      var text = emailEl.textContent.trim();
+      function done(ok) {
+        copyBtn.textContent = ok ? "Copiado" : "Selecciona y copia";
+        if (!ok) {
+          var r = document.createRange();
+          r.selectNodeContents(emailEl);
+          var s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+        }
+        setTimeout(function () { copyBtn.textContent = "Copiar"; }, 2000);
+      }
+      try {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      } catch (e) { done(false); }
+    });
+  })();
+</script>
