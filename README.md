@@ -41,8 +41,8 @@ mi-portfolio/
 
 ## 📋 Próximas Mejoras
 
-- [ ] Añadir foto propia (de momento usa el avatar de GitHub)
-- [ ] Subir CV en PDF y activar el enlace de descarga
+- [X] Añadir foto propia (de momento usa el avatar de GitHub)
+- [X] Subir CV en PDF y activar el enlace de descarga
 - [ ] Añadir certificaciones en la sección habilitada
 - [ ] Optimizar meta tags para SEO
 
